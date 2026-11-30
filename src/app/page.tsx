@@ -26,13 +26,14 @@ const navigation = [
   { label: "CCM 플레이리스트", href: "#music", icon: Music2 },
 ];
 
-const launchDate = "2027-01-15";
+const launchDate: string | null = null;
 
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState("tropical");
 
   const dDay = useMemo(() => {
+    if (!launchDate) return "출국일 설정 전";
     const now = new Date();
     const target = new Date(`${launchDate}T00:00:00+08:00`);
     const todayInPhilippines = new Date(
